@@ -30,6 +30,8 @@ namespace gedcom
 
         #region Properties
 
+
+
         /// <summary>The title for the media object.</summary>
         public string title
         {
@@ -48,6 +50,8 @@ namespace gedcom
                 return tagTitle.value;
             }
         }
+
+
 
         #endregion
 
