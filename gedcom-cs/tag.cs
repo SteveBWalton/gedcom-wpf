@@ -135,7 +135,7 @@ namespace gedcom
         /// <summary>The child tags of this gedcom tag.</summary>
         public Tags children
         {
-            get { return _children; }
+            get => _children;
         }
 
 

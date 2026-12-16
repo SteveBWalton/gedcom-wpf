@@ -594,7 +594,6 @@ namespace gedcom.viewer
         /// <summary>Signal handler for the add child tag button click.</summary>
         private void addChildTagButtonClick(object sender, RoutedEventArgs e)
         {
-            // DialogSelectTag dialogSelectTag = new DialogSelectTag(_tag);
             DialogSelectTag dialogSelectTag = new DialogSelectTag(_tagKey, _tagValue, Window.GetWindow(this), getChildrenAsKeys());
             if (dialogSelectTag.ShowDialog() == true)
             {

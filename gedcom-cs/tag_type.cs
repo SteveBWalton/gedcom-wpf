@@ -269,6 +269,7 @@ namespace gedcom
             case "NOTE":
             case "BIRT":
             case "DEAT":
+            case "MARR":
                 children.Add(new TagType("DATE"));
                 children.Add(new TagType("PLAC"));
                 break;
