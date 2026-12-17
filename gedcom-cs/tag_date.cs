@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -152,6 +152,16 @@ namespace gedcom
         /// <returns></returns>
         private string getDigits(int position, int direction)
         {
+            // Check that there is a string available.
+            if (_tag.value == "")
+            {
+                return "";
+            }
+            if (position >= _tag.value.Length)
+            {
+                return "";
+            }
+
             // Find the starting position.
             int startPosition = position;
             while (!Char.IsDigit(_tag.value[startPosition]))
