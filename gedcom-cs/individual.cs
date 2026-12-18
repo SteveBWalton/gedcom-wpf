@@ -329,8 +329,8 @@ namespace gedcom
         }
 
 
-        /// <summary>Get an array of indexes for families that this individual has created.</summary>
-        /// <returns>An array of families that this person created.</returns>
+        /// <summary>Get an array of indexes for families that this individual was a spouse in.</summary>
+        /// <returns>An array of families that this person was a spouse in.</returns>
         public string[] getFamilyIdxes()
         {
             Tag [] tagFamilies = _tag.children.findAll("FAMS");
@@ -346,7 +346,7 @@ namespace gedcom
             // Sort the siblings into birth order.
             Array.Sort(families, tag.gedcom.sortFamilesByDate);
 
-            // Return the array of siblings.
+            // Return the array of familes.
             return families;
         }
 
@@ -446,6 +446,20 @@ namespace gedcom
             foreach (Tag tag in allTags)
             {
                 if (tag.key == "PLAC")
+                {
+                    if (tag.value.EndsWith(fullPlaceName))
+                    {
+                        return true;
+                    }
+                }
+            }
+
+            // Are they in a family with connection to the place.
+            string[] familes = getFamilyIdxes();
+            foreach (string idx in familes)
+            {
+                Family family = _tag.gedcom.families.find(idx);
+                foreach (Tag tag in family.tag.getAllTags())
                 {
                     if (tag.value.EndsWith(fullPlaceName))
                     {
